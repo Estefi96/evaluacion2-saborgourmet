@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/navbar}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cliente - Detalles</title>
+</head>
+<body>
+<div layout:fragment="page-content">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div th:if="${cliente}">
+                <h1 class="text-center mb-5" th:text="${titulo}"></h1>
+                
+                <div class="info-card">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <h4><i class="fas fa-user me-2 icon-accent"></i>Nombre: <span th:text="${cliente.nombre}"></span></h4>
+                        </div>
+                        <div class="col-md-6">
+                            <h4><i class="fas fa-user-tag me-2 icon-accent"></i>Apellido: <span th:text="${cliente.apellido}"></span></h4>
+                        </div>
+                        <div class="col-md-6">
+                            <h4><i class="fas fa-envelope me-2 icon-accent"></i>Correo: <span th:text="${cliente.email}"></span></h4>
+                        </div>
+                        <div class="col-md-6">
+                            <h4><i class="fas fa-phone me-2 icon-accent"></i>Teléfono: <span th:text="${cliente.telefono}"></span></h4>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a th:href="@{/clientes}" class="btn btn-primary-modern">
+                            <i class="fas fa-arrow-left me-2"></i>Volver a Lista
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script th:unless="${cliente}">
+        window.location.href = 'https://http.cat/204';
+    </script>
+</div>
+</body>
+</html>

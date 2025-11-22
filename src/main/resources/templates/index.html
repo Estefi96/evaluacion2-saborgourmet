@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/navbar}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sabor Gourmet - Inicio</title>
+</head>
+<body>
+<div layout:fragment="page-content">
+    <div class="text-center mb-5">
+        <div class="page-title">
+            <h1 class="mb-4">
+                <i class="fas fa-utensils me-3 icon-accent"></i>¡Bienvenido a Sabor Gourmet!
+            </h1>
+            <p class="lead text-muted-custom mb-4">
+                Gestiona reservas, mesas y clientes de manera intuitiva y moderna
+            </p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card-modern p-4 h-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h4>Reservas</h4>
+                    <p class="text-muted-custom mb-4">Administra todas las reservas del restaurante</p>
+                    <a th:href="@{/reservas}" class="btn btn-primary-modern">
+                        Ver Reservas
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-modern p-4 h-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-chair"></i>
+                    </div>
+                    <h4>Mesas</h4>
+                    <p class="text-muted-custom mb-4">Controla la disponibilidad y estado de las mesas</p>
+                    <a th:href="@{/mesas}" class="btn btn-primary-modern">
+                        Ver Mesas
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-modern p-4 h-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>Clientes</h4>
+                    <p class="text-muted-custom mb-4">Gestiona la información de tus clientes</p>
+                    <a th:href="@{/clientes}" class="btn btn-primary-modern">
+                        Ver Clientes
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

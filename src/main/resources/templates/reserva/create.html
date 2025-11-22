@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/navbar}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Reserva</title>
+</head>
+<body>
+<div layout:fragment="page-content">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <h3 class="text-center mb-5">Crear Nueva Reserva</h3>
+
+            <div class="card-modern p-5">
+                <form th:action="@{/reservas/create}" th:object="${reserva}" method="post">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <label for="fecha_reserva" class="form-label">
+                                <i class="fas fa-calendar me-2"></i>Fecha reserva:
+                            </label>
+                            <input type="date" class="form-control" id="fecha_reserva" th:field="*{fechaReserva}" required />
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label for="hora_inicio" class="form-label">
+                                <i class="fas fa-clock me-2"></i>Hora inicio:
+                            </label>
+                            <input type="time" class="form-control" id="hora_inicio" th:field="*{horaInicio}" required />
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label for="hora_fin" class="form-label">
+                                <i class="fas fa-clock me-2"></i>Hora fin:
+                            </label>
+                            <input type="time" class="form-control" id="hora_fin" th:field="*{horaFin}" required />
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="cliente" class="form-label">
+                                <i class="fas fa-user me-2"></i>Cliente:
+                            </label>
+                            <select class="form-select" id="cliente" th:field="*{cliente}" required>
+                                <option value="" disabled selected>Selecciona un cliente</option>
+                                <option th:each="cliente : ${clientes}" th:value="${cliente.id}" th:text="${cliente.nombre + ' ' + cliente.apellido}"></option>
+                            </select>
+                            <div class="mt-2">
+                                <a th:href="@{/clientes/new}" class="btn btn-secondary-modern btn-sm">
+                                    <i class="fas fa-plus me-1"></i>Crear cliente
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="mesa" class="form-label">
+                                <i class="fas fa-chair me-2"></i>Mesa:
+                            </label>
+                            <select class="form-select" id="mesa" th:field="*{mesa}" required>
+                                <option value="" disabled selected>Selecciona una mesa</option>
+                                <option th:each="mesa : ${mesas}" th:value="${mesa.id}" th:text="${mesa.numeroMesa + ' (' + mesa.capacidad + ' personas)'}"></option>
+                            </select>
+                            <div class="mt-2">
+                                <a th:href="@{/mesas/new}" class="btn btn-secondary-modern btn-sm">
+                                    <i class="fas fa-plus me-1"></i>Crear mesa
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12 text-center mt-5">
+                            <button type="submit" class="btn btn-primary-modern btn-lg me-3">
+                                <i class="fas fa-save me-2"></i>Guardar Reserva
+                            </button>
+                            <a th:href="@{/reservas}" class="btn btn-danger-modern btn-lg">
+                                <i class="fas fa-times me-2"></i>Cancelar
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script layout:fragment="javascript">
+    document.addEventListener('DOMContentLoaded', function() {
+        const selects = document.querySelectorAll('select');
+        selects.forEach(select => {
+            select.addEventListener('change', function() {
+                this.style.color = '#ffffff';
+            });
+        });
+    });
+</script>
+</body>
+</html>
